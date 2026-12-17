@@ -67,9 +67,6 @@ class EVMBlockTransactionSpider(scrapy.Spider):
             int(blk) for blk in kwargs['blocks'].split(',')
         ] if kwargs.get('blocks') else None
 
-        # block receipt method
-        self.block_receipt_method = kwargs.get('block_receipt_method', 'eth_getBlockReceipts')
-
         # provider settings
         assert kwargs.get('providers') is not None, "please input providers separated by commas!"
         self.provider_bucket = AsyncItemBucket(

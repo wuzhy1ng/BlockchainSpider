@@ -24,10 +24,10 @@ class TransactionReceiptMiddleware(LogMiddleware):
         else:
             self.provider_bucket = spider.provider_bucket
 
-        block_receipt_method = getattr(spider, 'block_receipt_method', '')
-        if block_receipt_method == '':
+        block_receipt_method = spider.__dict__.get('block_receipt_method', '')
+        if block_receipt_method != '':
             self._is_checked = True
-            self.block_receipt_method = None
+            self.block_receipt_method = block_receipt_method
             return
 
         # get start block number
@@ -43,7 +43,7 @@ class TransactionReceiptMiddleware(LogMiddleware):
                 provider=await self.provider_bucket.get(),
                 timeout=3,
             )
-            start_block = int(rpc_rsp, 16) if rpc_rsp is not None else "0xf4240"
+            start_block = rpc_rsp if rpc_rsp is not None else "0xf4240"
 
         # test rpc interface
         rpc_rsp = await web3_json_rpc(
