@@ -1,6 +1,7 @@
 import json
 import logging
 import time
+import asyncio
 
 import scrapy
 
@@ -186,6 +187,11 @@ class EVMBlockTransactionSpider(scrapy.Spider):
         # next query of block number
         if self.end_block is not None:
             return
+        self.log(
+            message='Try to fetch the new block after %ds' % 5,
+            level=logging.INFO,
+        )
+        await asyncio.sleep(5)
         yield await self.get_request_eth_block_number()
 
     @log_debug_tracing
