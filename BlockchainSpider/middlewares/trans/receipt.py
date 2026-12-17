@@ -43,7 +43,7 @@ class TransactionReceiptMiddleware(LogMiddleware):
                 provider=await self.provider_bucket.get(),
                 timeout=3,
             )
-            start_block = int(result, 16) if result is not None else "0xf4240"
+            start_block = int(rpc_rsp, 16) if rpc_rsp is not None else "0xf4240"
 
         # test rpc interface
         rpc_rsp = await web3_json_rpc(
