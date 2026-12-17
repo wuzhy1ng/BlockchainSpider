@@ -46,6 +46,7 @@ class TransactionReceiptMiddleware(LogMiddleware):
             start_block = rpc_rsp if rpc_rsp is not None else "0xf4240"
 
         # test rpc interface
+        block_receipt_method = 'eth_getBlockReceipts'
         rpc_rsp = await web3_json_rpc(
             tx_obj={
                 "jsonrpc": "2.0",
